@@ -35,7 +35,10 @@ input,select,textarea{font-family:inherit}
 @media (max-width:760px){.sig{opacity:0.5}}
 .sig{--gs:1.1}
 @supports (animation-timeline: scroll()){.sig-line{animation-range:0px 90vh}.sig-wing{animation-range:0px 90vh}}
-@media (max-width:760px){.sig{--gs:2.6;opacity:0.85}.sig-line{animation:sigdraw 5s cubic-bezier(0.45,0,0.25,1) 0.5s both;animation-timeline:auto;animation-range:normal}.sig-wing{animation:glide 5s cubic-bezier(0.45,0,0.25,1) 0.5s both;animation-timeline:auto;animation-range:normal}}
+@keyframes sigpin{0%{opacity:0.85}70%{opacity:0.85}100%{opacity:0;transform:translateY(400px)}}
+@media (max-width:760px){.sig{--gs:2.6;opacity:0.85}}
+@supports (animation-timeline: scroll()){@media (max-width:760px){.sig{animation:sigpin 1s linear both;animation-timeline:scroll();animation-range:0px 400px}.sig-line,.sig-wing{animation-range:0px 400px}}}
+@media (prefers-reduced-motion: reduce){.sig{animation:none !important}}
 @keyframes heroin{from{opacity:0;transform:scale(1.16) translate(-3%,4%)}to{opacity:1;transform:scale(1.03) translate(0,0)}}
 @media (max-width:760px){.site-nav{order:3;flex:0 0 100% !important;flex-wrap:nowrap !important;overflow-x:auto;gap:0 22px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:-8px 0 0}.site-nav::-webkit-scrollbar{display:none}.site-nav a{flex:none}}
 .l-fr{display:none}.lang-fr .l-en{display:none}.lang-fr .l-fr{display:inline}
