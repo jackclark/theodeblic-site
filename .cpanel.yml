@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    # Copies the site into this domain's folder (cPanel document root: ~/theodeblic.fr)
+    - export DEPLOYPATH=$HOME/theodeblic.fr/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.html assets fonts .htaccess robots.txt $DEPLOYPATH
