@@ -38,9 +38,9 @@ input,select,textarea{font-family:inherit}
 .sig-m{display:none}
 @media (max-width:760px){.sig-d{display:none}.sig-m{display:inline}.sig-wing.sig-m{animation-name:glidem}}
 @supports (animation-timeline: scroll()){.sig-line,.sig-wing{animation-range:0px 300px}}
-@keyframes sigvdl{0%{opacity:1}39.18%{opacity:1}40.68%{opacity:0}100%{opacity:0}}
+@keyframes sigvdl{0%{opacity:0}1.5%{opacity:1}39.18%{opacity:1}40.68%{opacity:0}100%{opacity:0}}
 @keyframes sigvdg{0%{opacity:0;transform:scale(0.25)}39.18%{opacity:0;transform:scale(0.25)}41.58%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
-@keyframes sigvml{0%{opacity:1}47.67%{opacity:1}49.17%{opacity:0}100%{opacity:0}}
+@keyframes sigvml{0%{opacity:0}2.5%{opacity:1}47.67%{opacity:1}49.17%{opacity:0}100%{opacity:0}}
 @keyframes sigvmg{0%{opacity:0;transform:scale(0.25)}47.67%{opacity:0;transform:scale(0.25)}50.07%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 .sig-light{animation:sigvdl 8s linear infinite}.sig-glider{animation:sigvdg 8s linear infinite}
 .sig-m .sig-light,.sig-m.sig-wing .sig-light{animation-name:sigvml}.sig-wing.sig-m .sig-glider{animation-name:sigvmg}
