@@ -13,6 +13,11 @@
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Keep the TEST site out of search engines. Only matches the john. host, so it
+  # does nothing on theodeblic.fr and is safe to deploy there at go-live.
+  <If "%{HTTP_HOST} == 'john.theodeblic.fr'">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
 </IfModule>
 # Force HTTPS once the SSL certificate is active (uncomment then):
 # RewriteEngine On
