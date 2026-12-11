@@ -19,6 +19,12 @@
     Header set X-Robots-Tag "noindex, nofollow"
   </If>
 </IfModule>
+# Only send.php may run as PHP. Any other PHP-type file in this site folder (for
+# example one uploaded by an attacker) is refused instead of executed.
+<FilesMatch "^(?!send\.php$).*\.(php|phtml|phar|pht|php[0-9]+)$">
+  Require all denied
+</FilesMatch>
+
 # Force HTTPS once the SSL certificate is active (uncomment then):
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
