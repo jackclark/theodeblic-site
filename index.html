@@ -174,6 +174,8 @@ section:not(#top):nth-of-type(even)::before{background-position:520px 30%,90px 7
 #coaching figure img{filter:none !important}
 #coaching figure figcaption{text-shadow:none;animation:none}
 header{position:sticky;top:0;z-index:50;background:rgba(10,16,34,0.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:12px !important;padding-bottom:12px !important}
+@media (max-width:760px){header{transition:transform .28s ease}header.hdr-hide{transform:translateY(-100%)}}
+@media (prefers-reduced-motion: reduce){header{transition:none}}
 section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 .tl-glider{position:absolute;left:-14px;top:0;width:44px;height:44px;margin-top:-36px;transform-origin:22px 36px;z-index:3;pointer-events:none;display:none;filter:drop-shadow(0 0 8px rgba(90,162,255,0.55))}
 @keyframes tlglide{from{top:0;transform:rotate(0deg)}to{top:100%;transform:rotate(5400deg)}}
@@ -755,6 +757,21 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
     });
   });
   if (location.hash === '#coaching') setPage('coaching');
+  try {
+    var hdr = document.querySelector('header'), ly = window.scrollY || 0, tk = false;
+    var upd = function () {
+      tk = false;
+      var y = window.scrollY || 0, d = y - ly;
+      var phone = window.matchMedia && matchMedia('(max-width:760px)').matches;
+      var bottom = y + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (!phone || y < 80) { hdr.classList.remove('hdr-hide'); ly = y; }
+      else if (d > 6) { hdr.classList.add('hdr-hide'); ly = y; }
+      else if (d < -6 && !bottom) { hdr.classList.remove('hdr-hide'); ly = y; }
+      else if (Math.abs(d) > 6) ly = y;
+    };
+    window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+    document.addEventListener('focusin', function (e) { try { if (hdr.contains(e.target) && e.target.matches(':focus-visible')) hdr.classList.remove('hdr-hide'); } catch (x) {} });
+  } catch (e) {}
   var start = null;
   try { start = localStorage.getItem('lang'); } catch (e) {}
   if (!start) start = ((navigator.language || '').toLowerCase().indexOf('fr') === 0) ? 'fr' : 'en';
