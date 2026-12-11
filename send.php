@@ -90,6 +90,11 @@ $headers = [
 ];
 // Encode names/subject safely for the mail headers.
 $headers[0] = 'From: ' . mb_encode_mimeheader('Théo de Blic website', 'UTF-8') . ' <' . $from . '>';
-$headers[1] = 'Reply-To: ' . mb_encode_mimeheader($name, 'UTF-8') . ' <' . $email . '>';
+// Display name: encode if it has non-ASCII characters, otherwise quote it so that
+// commas or angle brackets in a name cannot be read as extra addresses.
+$replyName = preg_match('/[^\x20-\x7e]/', $name)
+    ? mb_encode_mimeheader($name, 'UTF-8')
+    : '"' . addcslashes($name, '"\\') . '"';
+$headers[1] = 'Reply-To: ' . $replyName . ' <' . $email . '>';
 $ok = mail($to, mb_encode_mimeheader($subject, 'UTF-8'), $body, implode("\r\n", $headers), '-f' . $from);
 done((bool) $ok, $ok ? 200 : 500, $form . ' mail() ' . ($ok ? 'accepted' : 'refused'));
