@@ -7,22 +7,25 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-function done($ok, $code = 200) {
+function done($ok, $code = 200, $why = '') {
+    // Private one-line log (no message content) so failures can be traced.
+    $lf = dirname($_SERVER['DOCUMENT_ROOT']) . '/.theodeblic-mail.log';
+    @file_put_contents($lf, gmdate('c') . ' ' . ($ok ? 'ok' : 'fail') . ' ' . $code . ' ' . $why . "\n", FILE_APPEND | LOCK_EX);
     http_response_code($code);
     echo json_encode(['ok' => $ok]);
     exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') done(false, 405);
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); echo json_encode(['ok' => false]); exit; }
 
 // Only accept posts coming from our own pages.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
 $host = strtolower((string) parse_url($origin, PHP_URL_HOST));
-if (!preg_match('/(^|\.)theodeblic\.fr$/', $host)) done(false, 403);
+if (!preg_match('/(^|\.)theodeblic\.fr$/', $host)) done(false, 403, 'origin ' . $host);
 
 // Spam trap: a hidden field humans never fill in, and a minimum time on the page.
-if (trim((string) ($_POST['website'] ?? '')) !== '') done(true); // pretend success
-if ((int) ($_POST['t'] ?? 0) < 2500) done(false, 400);
+if (trim((string) ($_POST['fax_ref'] ?? '')) !== '') done(true, 200, 'honeypot filled (no email sent)'); // pretend success
+if ((int) ($_POST['t'] ?? 0) < 2500) done(false, 400, 'too fast');
 
 // Simple rate limit: 5 messages per hour per visitor.
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'x';
@@ -34,7 +37,7 @@ if (is_file($rl)) {
         if ((int) $t > $now - 3600) $hits[] = (int) $t;
     }
 }
-if (count($hits) >= 5) done(false, 429);
+if (count($hits) >= 5) done(false, 429, 'rate limit');
 $hits[] = $now;
 @file_put_contents($rl, implode("\n", $hits), LOCK_EX);
 
@@ -53,8 +56,8 @@ $form  = (($_POST['form'] ?? '') === 'coaching') ? 'coaching' : 'contact';
 $name  = one('name', 100);
 $email = one('email', 150);
 $msg   = many('message', 4000);
-if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) done(false, 400);
-if ($form === 'contact' && $msg === '') done(false, 400);
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) done(false, 400, 'invalid name/email');
+if ($form === 'contact' && $msg === '') done(false, 400, 'empty message');
 
 $lines = ["Name: $name", "Email: $email"];
 if ($form === 'contact') {
@@ -75,7 +78,7 @@ $body = implode("\n", $lines) . "\n";
 $cfgFile = dirname($_SERVER['DOCUMENT_ROOT']) . '/.theodeblic-mail.php';
 $cfg = is_file($cfgFile) ? include $cfgFile : null;
 $to = is_array($cfg) ? ($cfg['to'] ?? '') : '';
-if (!filter_var($to, FILTER_VALIDATE_EMAIL)) done(false, 500);
+if (!filter_var($to, FILTER_VALIDATE_EMAIL)) done(false, 500, 'no destination configured');
 
 $from = 'noreply@theodeblic.fr';
 $headers = [
@@ -89,4 +92,4 @@ $headers = [
 $headers[0] = 'From: ' . mb_encode_mimeheader('Théo de Blic website', 'UTF-8') . ' <' . $from . '>';
 $headers[1] = 'Reply-To: ' . mb_encode_mimeheader($name, 'UTF-8') . ' <' . $email . '>';
 $ok = mail($to, mb_encode_mimeheader($subject, 'UTF-8'), $body, implode("\r\n", $headers), '-f' . $from);
-done((bool) $ok, $ok ? 200 : 500);
+done((bool) $ok, $ok ? 200 : 500, $form . ' mail() ' . ($ok ? 'accepted' : 'refused'));
