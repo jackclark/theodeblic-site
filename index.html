@@ -621,23 +621,21 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 <p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)">Contact</p>
 <h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">Let's talk</span><span class="l-fr">Parlons-en</span></h2>
 <p style="margin: 0 0 32px; color: #C4D0EE"><span class="l-en">For sponsorship, press, clinics and appearances.</span><span class="l-fr">Pour le partenariat, la presse, les stages et les apparitions.</span></p>
-<p style="margin: 0 0 8px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #9FB0D6"><span class="l-en">Email</span><span class="l-fr">E-mail</span></p>
-<p style="margin: 0 0 24px; font-size: 20px"><span class="l-en">[Add contact email]</span><span class="l-fr">[Ajouter l'e-mail de contact]</span></p>
 <p style="margin: 0 0 8px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #9FB0D6">Instagram</p>
 <a href="https://www.instagram.com/theo_deblic/" style="font-size: 20px">@theo_deblic</a>
 </div>
-<form style="display: flex; flex-direction: column; gap: 20px">
+<form data-form="contact" style="display: flex; flex-direction: column; gap: 20px"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="name" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Name</span><span class="l-fr">Nom</span></label>
-<input id="name" type="text" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px">
+<input id="name" name="name" type="text" required maxlength="100" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="email" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Email</span><span class="l-fr">E-mail</span></label>
-<input id="email" type="email" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px">
+<input id="email" name="email" type="email" required maxlength="150" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="topic" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Enquiry type</span><span class="l-fr">Type de demande</span></label>
-<select id="topic" style="min-height: 48px; padding: 0 12px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px">
+<select id="topic" name="topic" style="min-height: 48px; padding: 0 12px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px">
 <option data-en="Sponsorship" data-fr="Partenariat">Sponsorship</option>
 <option data-en="Press and media" data-fr="Presse et médias">Press and media</option>
 <option data-en="Clinic or workshop" data-fr="Stage ou atelier">Clinic or workshop</option>
@@ -647,9 +645,9 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="msg" style="font-size: 14px; color: #A9B8DD">Message</label>
-<textarea id="msg" rows="5" style="padding: 12px 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px; resize: vertical"></textarea>
+<textarea id="msg" name="message" required maxlength="4000" rows="5" style="padding: 12px 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px; resize: vertical"></textarea>
 </div>
-<button type="button" style="align-self: flex-start; min-height: 48px; padding: 0 32px; background: var(--accent); color: #0A1022; border: 0; font-family: inherit; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer"><span class="l-en">Send message</span><span class="l-fr">Envoyer le message</span></button>
+<button type="submit" style="align-self: flex-start; min-height: 48px; padding: 0 32px; background: var(--accent); color: #0A1022; border: 0; font-family: inherit; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer"><span class="l-en">Send message</span><span class="l-fr">Envoyer le message</span></button><p class="form-status" role="status" aria-live="polite" style="margin: 0; font-size: 15px; color: #C4D0EE; min-height: 24px"></p>
 </form>
 </div>
 </section>
@@ -695,17 +693,17 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; align-items: start">
 <div style="padding: 32px; border: 2px solid var(--accent); background: rgba(90,162,255,0.06)"><p style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Price</span><span class="l-fr">Tarif</span></p><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.1"><span class="l-en">From €1,500</span><span class="l-fr">À partir de 1 500 €</span></div><div style="margin: 4px 0 20px; font-size: 16px; color: #C4D0EE"><span class="l-en">per day</span><span class="l-fr">par jour</span></div><p style="margin: 0; font-size: 15px; color: #9FB0D6"><span class="l-en">The daily rate can be split between up to 3 people, so you can share the day with friends.</span><span class="l-fr">Le tarif journalier peut être partagé entre 3 personnes maximum, pour partager la journée entre amis.</span></p></div>
-<form style="display: flex; flex-direction: column; gap: 16px">
+<form data-form="coaching" style="display: flex; flex-direction: column; gap: 16px"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
 <h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px"><span class="l-en">Ask for more information</span><span class="l-fr">Demander plus d'informations</span></h3>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-name" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Name</span><span class="l-fr">Nom</span></label><input id="pc-name" type="text" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-email" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Email</span><span class="l-fr">E-mail</span></label><input id="pc-email" type="email" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-name" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Name</span><span class="l-fr">Nom</span></label><input id="pc-name" name="name" type="text" required maxlength="100" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-email" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Email</span><span class="l-fr">E-mail</span></label><input id="pc-email" name="email" type="email" required maxlength="150" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-people" style="font-size: 14px; color: #A9B8DD"><span class="l-en">People</span><span class="l-fr">Personnes</span></label><select id="pc-people" style="min-height: 48px; padding: 0 12px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"><option>1</option><option>2</option><option>3</option></select></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-days" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Days</span><span class="l-fr">Jours</span></label><input id="pc-days" type="number" min="1" value="2" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-people" style="font-size: 14px; color: #A9B8DD"><span class="l-en">People</span><span class="l-fr">Personnes</span></label><select id="pc-people" name="people" style="min-height: 48px; padding: 0 12px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"><option>1</option><option>2</option><option>3</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-days" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Days</span><span class="l-fr">Jours</span></label><input id="pc-days" name="days" type="number" min="1" value="2" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-when" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Preferred dates</span><span class="l-fr">Dates souhaitées</span></label><input id="pc-when" type="text" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-msg" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Your level and goals</span><span class="l-fr">Votre niveau et vos objectifs</span></label><textarea id="pc-msg" rows="4" style="padding: 12px 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px; resize: vertical"></textarea></div>
-<button type="button" style="align-self: flex-start; min-height: 48px; padding: 0 32px; background: var(--accent); color: #0A1022; border: 0; font-family: inherit; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer"><span class="l-en">Send request</span><span class="l-fr">Envoyer la demande</span></button>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-when" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Preferred dates</span><span class="l-fr">Dates souhaitées</span></label><input id="pc-when" name="when" type="text" maxlength="200" style="min-height: 48px; padding: 0 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px"></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="pc-msg" style="font-size: 14px; color: #A9B8DD"><span class="l-en">Your level and goals</span><span class="l-fr">Votre niveau et vos objectifs</span></label><textarea id="pc-msg" name="message" maxlength="4000" rows="4" style="padding: 12px 16px; background: #111A33; border: 1px solid #2B3A63; color: #EAF0FF; font-size: 16px; resize: vertical"></textarea></div>
+<button type="submit" style="align-self: flex-start; min-height: 48px; padding: 0 32px; background: var(--accent); color: #0A1022; border: 0; font-family: inherit; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer"><span class="l-en">Send request</span><span class="l-fr">Envoyer la demande</span></button><p class="form-status" role="status" aria-live="polite" style="margin: 0; font-size: 15px; color: #C4D0EE; min-height: 24px"></p>
 </form>
 </div>
 </div>
@@ -772,6 +770,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
     window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
     document.addEventListener('focusin', function (e) { try { if (hdr.contains(e.target) && e.target.matches(':focus-visible')) hdr.classList.remove('hdr-hide'); } catch (x) {} });
   } catch (e) {}
+  try { var T0 = Date.now(); var M = { en: { sending: 'Sending…', ok: 'Thank you, your message has been sent. Théo will get back to you soon.', err: 'Sorry, that did not send. Please try again in a moment.', prev: 'This is a preview: messages are only sent from the live website.' }, fr: { sending: 'Envoi en cours…', ok: 'Merci, votre message a bien été envoyé. Théo vous répondra bientôt.', err: "Désolé, l'envoi a échoué. Veuillez réessayer dans un instant.", prev: "Ceci est un aperçu : les messages ne sont envoyés que depuis le site en ligne." } }; document.addEventListener('submit', (e) => { var f = e.target; if (!f || !f.hasAttribute || !f.hasAttribute('data-form')) return; e.preventDefault(); var fr = !!document.querySelector('.lang-fr'); var m = M[fr ? 'fr' : 'en']; var st = f.querySelector('.form-status'); var say = (t, bad) => { if (st) { st.textContent = t; st.style.color = bad ? '#FF9B9B' : '#C4D0EE'; } }; if (!/theodeblic\.fr$/.test(location.hostname)) { say(m.prev); return; } var btn = f.querySelector('button[type=submit]'); var fd = new FormData(f); fd.append('form', f.getAttribute('data-form')); fd.append('lang', fr ? 'fr' : 'en'); fd.append('t', String(Date.now() - T0)); if (btn) btn.disabled = true; say(m.sending); fetch('/send.php', { method: 'POST', body: fd }).then((r) => r.json()).then((j) => { if (j && j.ok) { say(m.ok); f.reset(); } else { say(m.err, true); } }).catch(() => say(m.err, true)).then(() => { if (btn) btn.disabled = false; }); }, true); } catch (e) {}
   var start = null;
   try { start = localStorage.getItem('lang'); } catch (e) {}
   if (!start) start = ((navigator.language || '').toLowerCase().indexOf('fr') === 0) ? 'fr' : 'en';

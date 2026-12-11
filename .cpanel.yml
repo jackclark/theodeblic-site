@@ -4,4 +4,4 @@ deployment:
     # Copies the site into this domain's folder (test site, cPanel document root: ~/john.theodeblic.fr)
     - export DEPLOYPATH=$HOME/john.theodeblic.fr/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R index.html assets fonts .htaccess robots.txt $DEPLOYPATH
+    - /bin/cp -R index.html send.php assets fonts .htaccess robots.txt $DEPLOYPATH
