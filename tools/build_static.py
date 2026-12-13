@@ -120,8 +120,8 @@ js = r'''
   try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    var run = function (el) { var to = +el.getAttribute('data-count'); var from = +(el.getAttribute('data-from') || 0); var d = 1800; var t0 = performance.now(); var step = function (t) { var k = Math.min(1, (t - t0) / d); var e = 1 - Math.pow(1 - k, 3); el.textContent = String(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); else el.textContent = String(to); }; requestAnimationFrame(step); };
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count], #top div[style*="font-size: 56px"], #achievements div[style*="font-size: 56px"]')).filter(function (el, i, a) { return a.indexOf(el) === i && /^\d+$/.test((el.getAttribute('data-count') || el.textContent || '').trim()); });
+    var run = function (el) { var to = +(el.getAttribute('data-count') || el.textContent.trim()); var from = el.hasAttribute('data-from') ? +el.getAttribute('data-from') : (to > 1900 ? to - 20 : 0); var d = 1800; var t0 = performance.now(); var step = function (t) { var k = Math.min(1, (t - t0) / d); var e = 1 - Math.pow(1 - k, 3); el.textContent = String(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); else el.textContent = String(to); }; requestAnimationFrame(step); };
     var io = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } }); }, { threshold: 0.5 });
     els.forEach(function (el) { io.observe(el); });
   } catch (e) {}
