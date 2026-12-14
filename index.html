@@ -186,6 +186,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 @supports (animation-timeline: view()){
 .tl-glider{display:block;animation:tlglide linear both;animation-timeline:--tl;animation-range:cover 50vh cover calc(100% - 50vh)}
 .tl>div::before{width:10px !important;height:10px !important;left:3px !important;top:29px !important}
+#record .tl{margin-bottom:max(0px,calc(50vh - 120px))}
 }
 @media (prefers-reduced-motion: reduce){.tl-glider{display:none !important}.tl>div::before{display:block !important}}
 </style>
@@ -196,7 +197,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 48px; border-bottom: 1px solid #1A2442">
 <a href="#top" data-nav="main" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; min-height: 44px; display: flex; align-items: center">Théo de Blic</a>
 <nav class="site-nav" style="display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9B8DD">
-<a href="#record" data-nav="record" data-navlink="record" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Record</span><span class="l-fr">Palmarès</span></a>
+<a href="#record" data-nav="record" data-navlink="record" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Results</span><span class="l-fr">Résultats</span></a>
 <a href="#coaching" data-nav="coaching" data-navlink="coaching" style="min-height: 44px; display: flex; align-items: center">Coaching</a>
 <a href="#gallery" data-nav="gallery" data-navlink="gallery" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Gallery</span><span class="l-fr">Galerie</span></a>
 <a href="#contact" data-nav="main" style="min-height: 44px; display: flex; align-items: center">Contact</a>
@@ -256,7 +257,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 
 <section id="achievements" style="padding: 96px 48px; border-bottom: 1px solid #1A2442">
 <div style="max-width: 1100px">
-<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Record</span><span class="l-fr">Résultats</span></p>
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Results</span><span class="l-fr">Résultats</span></p>
 <h2 style="margin: 0 0 48px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">Achievements</span><span class="l-fr">Palmarès</span></h2>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin: 0 0 40px">
@@ -274,13 +275,13 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 </div>
 
-<a href="#record" data-nav="record" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #34467A; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">See the full record</span><span class="l-fr">Voir le palmarès complet</span></a>
+<a href="#record" data-nav="record" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #34467A; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">See all results</span><span class="l-fr">Voir tous les résultats</span></a>
 </div>
 </section>
 
 <section id="record" style="padding: 112px 48px 96px; border-bottom: 1px solid #1A2442">
 <div style="max-width: 1100px">
-<h1 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 10vw, 120px); line-height: 0.95; letter-spacing: -0.03em"><span class="l-en">Record</span><span class="l-fr">Palmarès</span></h1>
+<h1 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 10vw, 120px); line-height: 0.95; letter-spacing: -0.03em"><span class="l-en">Results</span><span class="l-fr">Résultats</span></h1>
 <p style="margin: 0 0 56px; max-width: 620px; font-size: 20px; line-height: 1.55; color: #C4D0EE"><span class="l-en">Every title and podium, year by year, from his first flights in 2006 to today.</span><span class="l-fr">Tous ses titres et podiums, année par année, de ses premiers vols en 2006 à aujourd'hui.</span></p>
 <div class="tl">
 <span class="tl-glider" aria-hidden="true"><svg viewBox="-22 -22 44 44" width="44" height="44" style="display: block; overflow: visible"><path d="M-12 -6 L0 13 M12 -6 L0 13" stroke="#9FB0D6" stroke-width="0.8" stroke-opacity="0.8" fill="none"></path><path d="M-15 -4 C-13 -15 13 -15 15 -4 C10 -11 -10 -11 -15 -4 Z" style="fill: var(--accent)"></path><circle cx="0" cy="14" r="3.2" fill="#EAF0FF"></circle></svg></span>
