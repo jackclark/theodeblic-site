@@ -20,9 +20,14 @@ body = re.sub(r'<button type="button" onClick="\{\{setEn\}\}" aria-pressed="\{\{
 body = re.sub(r'<button type="button" onClick="\{\{setFr\}\}" aria-pressed="\{\{isFr\}\}" style="([^"]*)">FR</button>',
   lambda m: '<button type="button" id="btn-fr" aria-pressed="false" style="%s">FR</button>' % re.sub(r'\{\{frLine\}\}', 'transparent', re.sub(r'\{\{frColor\}\}', '#9FB0D6', m.group(1))), body)
 body = body.replace('onClick="{{showMain}}"', 'data-nav="main"')
-a = 'onClick="{{showCoaching}}" style="min-height: 44px; display: flex; align-items: center; color: {{coachColor}}"'
-assert body.count(a) == 1
-body = body.replace(a, 'data-nav="coaching" id="nav-coaching" style="min-height: 44px; display: flex; align-items: center"')
+# views (Coaching, Record, Gallery): the menu link gets data-navlink so it can be highlighted
+for page, fn, col in (('coaching', 'showCoaching', 'coachColor'), ('record', 'showRecord', 'recColor'), ('gallery', 'showGallery', 'galColor')):
+    a = 'onClick="{{%s}}" style="min-height: 44px; display: flex; align-items: center; color: {{%s}}"' % (fn, col)
+    assert body.count(a) == 1, page
+    body = body.replace(a, 'data-nav="%s" data-navlink="%s" style="min-height: 44px; display: flex; align-items: center"' % (page, page))
+    body = body.replace('onClick="{{%s}}"' % fn, 'data-nav="%s"' % page)
+# links into a spot on the Coaching view (#learn-rise, #private-coaching)
+body = body.replace('onClick="{{showCoachingAt}}"', 'data-nav="coaching-at"')
 EN = ['Sponsorship', 'Press and media', 'Clinic or workshop', 'Event appearance', 'Something else']
 FR = ['Partenariat', 'Presse et médias', 'Stage ou atelier', 'Apparition à un événement', 'Autre']
 for i in range(5):
@@ -75,28 +80,30 @@ js = r'''
   }
   bEn.addEventListener('click', function () { setLang('en', true); });
   bFr.addEventListener('click', function () { setLang('fr', true); });
-  var navC = document.getElementById('nav-coaching');
+  var VIEWS = ['coaching', 'record', 'gallery'];
   function setPage(p) {
-    var c = p === 'coaching';
-    site.classList.toggle('page-coaching', c);
-    if (navC) navC.style.color = c ? accent : 'inherit';
+    VIEWS.forEach(function (v) { site.classList.toggle('page-' + v, p === v); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-navlink]'), function (l) { l.style.color = l.getAttribute('data-navlink') === p ? accent : 'inherit'; });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var coaching = a.getAttribute('data-nav') === 'coaching';
-      var h = coaching ? '#coaching' : (a.getAttribute('href') || '#top');
-      setPage(coaching ? 'coaching' : 'main');
+      var v = a.getAttribute('data-nav');
+      var view = VIEWS.indexOf(v) >= 0;
+      var h = view ? '#' + v : (a.getAttribute('href') || '#top');
+      setPage(view ? v : (v === 'coaching-at' ? 'coaching' : 'main'));
       try { history.replaceState(null, '', h); } catch (x) {}
       setTimeout(function () {
         try {
-          if (coaching) window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (view) window.scrollTo({ top: 0, behavior: 'smooth' });
           else { var el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
         } catch (x) {}
-      }, coaching ? 30 : 60);
+      }, view ? 30 : 60);
     });
   });
-  if (location.hash === '#coaching') setPage('coaching');
+  var h0 = location.hash;
+  if (h0 === '#learn-rise' || h0 === '#private-coaching') setPage('coaching');
+  else if (VIEWS.indexOf(h0.slice(1)) >= 0) setPage(h0.slice(1));
   try {
     var hdr = document.querySelector('header'), ly = window.scrollY || 0, tk = false;
     var upd = function () {

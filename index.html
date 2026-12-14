@@ -53,7 +53,7 @@ input,select,textarea{font-family:inherit}
 @supports (animation-timeline: scroll()){@media (max-width:760px){.sig-line,.sig-wing,.sig-light,.sig-glider{animation-range:0px 200px}}}
 @media (prefers-reduced-motion: reduce){.sig{animation:none !important}}
 @keyframes heroin{from{opacity:0;transform:scale(1.16) translate(-3%,4%)}to{opacity:1;transform:scale(1.03) translate(0,0)}}
-@media (max-width:760px){.site-nav{order:3;flex:0 0 100% !important;flex-wrap:nowrap !important;overflow-x:auto;gap:0 22px !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:-8px 0 0;padding-right:56px;box-sizing:border-box;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent)}.site-nav::-webkit-scrollbar{display:none}.site-nav a{flex:none}}
+@media (max-width:760px){.site-nav{order:3;flex:0 0 100% !important;flex-wrap:nowrap !important;justify-content:space-between;gap:0 12px !important;margin:-8px 0 0;font-size:13px !important;letter-spacing:0.04em !important}.site-nav a{flex:none}}
 .l-fr{display:none}.lang-fr .l-en{display:none}.lang-fr .l-fr{display:inline}
 .hero-in{animation:heroin 5s cubic-bezier(0.2,0.7,0.2,1) both}
 .tl{position:relative}
@@ -136,7 +136,7 @@ figure{height:300px !important}
 #top>div:nth-child(4)>div:first-child>div:first-child::after{background:radial-gradient(closest-side,rgba(90,162,255,0.25),transparent)}
 #top>div:nth-child(4)>div:first-child>div:last-child{color:#EAF0FF !important}
 #top a{transition:color .25s,background-color .25s,box-shadow .25s,border-color .25s}
-#top a[href="#contact"]:hover{background-color:rgba(90,162,255,0.24) !important;color:#EAF0FF !important;box-shadow:0 0 24px rgba(90,162,255,0.35)}
+#top a[href="#partners"]:hover{background-color:rgba(90,162,255,0.24) !important;color:#EAF0FF !important;box-shadow:0 0 24px rgba(90,162,255,0.35)}
 section>div>*,#top>div:nth-child(3)>*,#top>div:nth-child(4)>div,[style*="repeat(auto-fit"]>*,header a,footer>span,.tl>div{transition:filter .3s ease,transform .35s cubic-bezier(0.2,0.7,0.2,1),border-color .35s,background-color .3s}
 section>div>*:not(.tl):not([style*="repeat(auto-fit"]):hover,#top>div:nth-child(3)>*:hover,#top>div:nth-child(4)>div:hover,[style*="repeat(auto-fit"]>*:hover,header a:hover,footer>span:hover,.tl>div:hover{filter:brightness(1.12)}
 @media (hover: none){*{filter:none}}
@@ -167,9 +167,13 @@ section:not(#top):nth-of-type(even)::before{background-position:520px 30%,90px 7
 @media (prefers-reduced-motion: reduce){section::before{animation:none !important}}
 .tl>div{border-top-color:rgba(159,176,214,0.07) !important}
 .tl+div{border-top-color:rgba(159,176,214,0.07) !important}
-#coaching{display:none}
-.page-coaching>#coaching{display:block}
-.page-coaching>:not(header):not(footer):not(#coaching){display:none !important}
+#coaching,#record,#gallery{display:none}
+.page-coaching>#coaching,.page-record>#record,.page-gallery>#gallery{display:block}
+.page-coaching>:not(header):not(footer):not(#coaching),.page-record>:not(header):not(footer):not(#record),.page-gallery>:not(header):not(footer):not(#gallery){display:none !important}
+.gal-strip{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:260px}
+@media (max-width:760px){.gal-strip{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:120px}}
+#learn a[href^="#"]{color:inherit}
+#learn a[href^="#"]:hover{color:inherit}
 #coaching figure{height:auto !important;overflow:visible}
 #coaching figure img{filter:none !important}
 #coaching figure figcaption{text-shadow:none;animation:none}
@@ -192,10 +196,9 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 48px; border-bottom: 1px solid #1A2442">
 <a href="#top" data-nav="main" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; min-height: 44px; display: flex; align-items: center">Théo de Blic</a>
 <nav class="site-nav" style="display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9B8DD">
-<a href="#achievements" data-nav="main" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Achievements</span><span class="l-fr">Palmarès</span></a>
-<a href="#partners" data-nav="main" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Partners</span><span class="l-fr">Partenaires</span></a>
-<a href="#gallery" data-nav="main" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Gallery</span><span class="l-fr">Galerie</span></a>
-<a href="#coaching" data-nav="coaching" id="nav-coaching" style="min-height: 44px; display: flex; align-items: center">Coaching</a>
+<a href="#record" data-nav="record" data-navlink="record" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Record</span><span class="l-fr">Palmarès</span></a>
+<a href="#coaching" data-nav="coaching" data-navlink="coaching" style="min-height: 44px; display: flex; align-items: center">Coaching</a>
+<a href="#gallery" data-nav="gallery" data-navlink="gallery" style="min-height: 44px; display: flex; align-items: center"><span class="l-en">Gallery</span><span class="l-fr">Galerie</span></a>
 <a href="#contact" data-nav="main" style="min-height: 44px; display: flex; align-items: center">Contact</a>
 </nav>
 <div role="group" aria-label="Language" style="display: flex; gap: 4px; font-size: 14px; letter-spacing: 0.08em">
@@ -227,7 +230,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </svg></h1>
 <p style="margin: 40px 0 0; max-width: 620px; font-size: 20px; line-height: 1.55; color: #C4D0EE"><span class="l-en">Professional pilot since 2010, nine-time Acro World Tour champion and two-time Acro World Champion, Théo is the most decorated pilot in Acro World Tour history. He has created many tricks in acro paragliding, and is also an entrepreneur and content creator.</span><span class="l-fr">Pilote professionnel depuis 2010, neuf fois champion de l'Acro World Tour et deux fois champion du monde d'acro, Théo est le pilote le plus titré de l'histoire de l'Acro World Tour. Créateur de nombreuses figures en parapente acrobatique, il est aussi entrepreneur et créateur de contenu.</span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px">
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 2px solid var(--accent); background: rgba(90,162,255,0.1); color: var(--accent); font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">Partner with Théo</span><span class="l-fr">Devenir partenaire de Théo</span></a>
+<a href="#partners" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 2px solid var(--accent); background: rgba(90,162,255,0.1); color: var(--accent); font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">Partner with Théo</span><span class="l-fr">Devenir partenaire de Théo</span></a>
 <a href="https://www.instagram.com/theo_deblic/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #34467A; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">Follow on Instagram</span><span class="l-fr">Suivre sur Instagram</span></a>
 </div>
 </div>
@@ -256,7 +259,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 <p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Record</span><span class="l-fr">Résultats</span></p>
 <h2 style="margin: 0 0 48px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">Achievements</span><span class="l-fr">Palmarès</span></h2>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin: 0 0 56px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin: 0 0 40px">
 <div>
 <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; color: var(--accent)" data-count="90" data-from="0">90</div>
 <div style="margin-top: 8px; font-size: 14px; color: #9FB0D6"><span class="l-en">Months ranked FAI number 1 acro pilot, a record</span><span class="l-fr">Mois classé numéro 1 mondial FAI en acro, un record</span></div>
@@ -271,6 +274,14 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 </div>
 
+<a href="#record" data-nav="record" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #34467A; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">See the full record</span><span class="l-fr">Voir le palmarès complet</span></a>
+</div>
+</section>
+
+<section id="record" style="padding: 112px 48px 96px; border-bottom: 1px solid #1A2442">
+<div style="max-width: 1100px">
+<h1 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 10vw, 120px); line-height: 0.95; letter-spacing: -0.03em"><span class="l-en">Record</span><span class="l-fr">Palmarès</span></h1>
+<p style="margin: 0 0 56px; max-width: 620px; font-size: 20px; line-height: 1.55; color: #C4D0EE"><span class="l-en">Every title and podium, year by year, from his first flights in 2006 to today.</span><span class="l-fr">Tous ses titres et podiums, année par année, de ses premiers vols en 2006 à aujourd'hui.</span></p>
 <div class="tl">
 <span class="tl-glider" aria-hidden="true"><svg viewBox="-22 -22 44 44" width="44" height="44" style="display: block; overflow: visible"><path d="M-12 -6 L0 13 M12 -6 L0 13" stroke="#9FB0D6" stroke-width="0.8" stroke-opacity="0.8" fill="none"></path><path d="M-15 -4 C-13 -15 13 -15 15 -4 C10 -11 -10 -11 -15 -4 Z" style="fill: var(--accent)"></path><circle cx="0" cy="14" r="3.2" fill="#EAF0FF"></circle></svg></span>
 <div style="display: grid; grid-template-columns: minmax(80px, 140px) minmax(0, 1fr); gap: 24px; padding: 28px 0; border-top: 1px solid #1A2442">
@@ -470,26 +481,23 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 <figcaption style="position: absolute; left: 48px; bottom: 28px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #EAF0FF"><span class="l-en">Théo in Chambéry</span><span class="l-fr">Théo à Chambéry</span> – © Luka Leroy</figcaption>
 </figure>
 
-<section id="rise" style="padding: 96px 48px; border-bottom: 1px solid #1A2442">
+<section id="learn" style="padding: 96px 48px; border-bottom: 1px solid #1A2442">
 <div style="max-width: 1100px">
-<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)">Rise Paragliding</p>
-<h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">Acro and SIV, taught by a champion</span><span class="l-fr">Acro et SIV, enseignés par un champion</span></h2>
-<p style="margin: 0 0 48px; max-width: 680px; font-size: 18px; color: #C4D0EE"><span class="l-en">Théo co-founded Rise Paragliding Acro and SIV with Jack Pimblett. It is the school where he teaches the manoeuvres he flies in competition.</span><span class="l-fr">Théo a cofondé Rise Paragliding Acro and SIV avec Jack Pimblett. C'est l'école où il enseigne les figures qu'il vole en compétition.</span></p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 40px">
-<div style="padding: 28px; border: 1px solid #1F2B4D; background: #111A33">
-<h3 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px"><span class="l-en">Courses in Ölüdeniz</span><span class="l-fr">Stages à Ölüdeniz</span></h3>
-<p style="margin: 0; font-size: 15px; color: #9FB0D6"><span class="l-en">Three weeks of courses each May and October over the Ölüdeniz lagoon in Turkey, with SIV and acro coaching.</span><span class="l-fr">Trois semaines de stages chaque mai et octobre au-dessus du lagon d'Ölüdeniz, en Turquie, avec coaching SIV et acro.</span></p>
+<p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)">Coaching</p>
+<h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">Learn from a champion</span><span class="l-fr">Apprendre avec un champion</span></h2>
+<p style="margin: 0 0 48px; max-width: 680px; font-size: 18px; color: #C4D0EE"><span class="l-en">Théo co-founded Rise Paragliding Acro and SIV with Jack Pimblett, and is an APPI instructor qualified to teach SIV, acro and D-bag. Join a Rise course, or book him for private coaching.</span><span class="l-fr">Théo a cofondé Rise Paragliding Acro and SIV avec Jack Pimblett, et il est instructeur APPI qualifié pour enseigner le SIV, l'acro et le D-bag. Rejoignez un stage Rise, ou réservez-le pour un coaching privé.</span></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<a href="#learn-rise" data-nav="coaching-at" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #1F2B4D; background: #111A33">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px"><span class="l-en">Learn with Rise</span><span class="l-fr">Apprendre avec Rise</span></h3>
+<p style="margin: 0; font-size: 15px; color: #9FB0D6"><span class="l-en">SIV and acro courses each May and October over the Ölüdeniz lagoon in Turkey, plus courses with Rise China.</span><span class="l-fr">Stages SIV et acro chaque mai et octobre au-dessus du lagon d'Ölüdeniz, en Turquie, et stages avec Rise China.</span></p>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Courses</span><span class="l-fr">Les stages</span> →</span>
+</a>
+<a href="#private-coaching" data-nav="coaching-at" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #1F2B4D; background: #111A33">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px"><span class="l-en">Private coaching</span><span class="l-fr">Coaching privé</span></h3>
+<p style="margin: 0; font-size: 15px; color: #9FB0D6"><span class="l-en">Fly one-on-one with Théo, or in a small group. You choose the days, and together you pick the spot.</span><span class="l-fr">Volez en tête-à-tête avec Théo, ou en petit groupe. Vous choisissez les jours, et ensemble vous choisissez le lieu.</span></p>
+<span style="margin-top: auto; padding-top: 8px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Book Théo</span><span class="l-fr">Réserver Théo</span> →</span>
+</a>
 </div>
-<div style="padding: 28px; border: 1px solid #1F2B4D; background: #111A33">
-<h3 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px">Rise China</h3>
-<p style="margin: 0; font-size: 15px; color: #9FB0D6"><span class="l-en">A franchise Rise set up in 2020. Théo has been involved in paragliding in China, and in Asia more widely, since 2017. He spends time there every year promoting Rise, his partners and paragliding in general.</span><span class="l-fr">Une franchise créée par Rise en 2020. Théo s'investit dans le parapente en Chine, et plus largement en Asie, depuis 2017. Il y séjourne chaque année pour promouvoir Rise, ses partenaires et le parapente en général.</span></p>
-</div>
-<div style="padding: 28px; border: 1px solid #1F2B4D; background: #111A33">
-<h3 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 20px"><span class="l-en">Qualified to teach</span><span class="l-fr">Qualifié pour enseigner</span></h3>
-<p style="margin: 0; font-size: 15px; color: #9FB0D6"><span class="l-en">APPI instructor listed with Rise as his school, qualified as an SIV instructor and as an acro and D-bag trainer.</span><span class="l-fr">Instructeur APPI rattaché à Rise, qualifié comme instructeur SIV et formateur acro et D-bag.</span></p>
-</div>
-</div>
-<a href="https://riseparagliding.com" style="display: inline-block; padding: 16px 28px; border: 1px solid #2B3A63; color: #EAF0FF; text-decoration: none; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase"><span class="l-en">Visit Rise Paragliding</span><span class="l-fr">Découvrir Rise Paragliding</span></a>
 </div>
 </section>
 
@@ -557,20 +565,15 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 </section>
 
-<section id="gallery" style="padding: 96px 48px; border-bottom: 1px solid #1A2442">
+<section id="photos" style="padding: 96px 48px; border-bottom: 1px solid #1A2442">
 <div style="max-width: 1100px">
 <p style="margin: 0 0 24px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Gallery</span><span class="l-fr">Galerie</span></p>
-<div class="gal">
-<a href="assets/506adb74aa79c07ec4f27c49eb20cefc.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 2"><img src="assets/506adb74aa79c07ec4f27c49eb20cefc.jpg" alt="Théo launching a blue and white NOVA wing above the lake near Chambéry" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
-<a href="assets/cd393ccc3dc4e49ebadeb51ea29b7020.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/cd393ccc3dc4e49ebadeb51ea29b7020.jpg" alt="Launching from a sand dune above the sea at sunset, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
-<a href="assets/88bc19dd095c06f883cc066f4bb9efa6.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/88bc19dd095c06f883cc066f4bb9efa6.jpg" alt="Portrait of Théo in a NOVA and RISE helmet" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
-<a href="assets/27687cf775caf8296a2ecff1d3409393.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/27687cf775caf8296a2ecff1d3409393.jpg" alt="Acro manoeuvre above the lake and mountains" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
-<a href="assets/4cb4f45f4370ea3ef5f77b2f36f39eec.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/4cb4f45f4370ea3ef5f77b2f36f39eec.jpg" alt="Two paragliders over a cliff ridge at golden hour, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
-<a href="assets/72f437a81f8f1a835024017d9363edb0.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/72f437a81f8f1a835024017d9363edb0.jpg" alt="Paraglider over a cliff under a dramatic sky, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
-<a href="assets/c9030684e1a52184510f39c17a57f82d.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/c9030684e1a52184510f39c17a57f82d.jpg" alt="Two paragliders above dunes and turquoise water, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
-<a href="assets/d648c89b59fa5c7369a1f625a6b0c65f.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/d648c89b59fa5c7369a1f625a6b0c65f.jpg" alt="Théo at take-off above the lake" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
-<a href="assets/8237a1dd5d192b0d563d89bc398f9345.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/8237a1dd5d192b0d563d89bc398f9345.jpg" alt="Paraglider over a cliff edge at sunset, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
+<div class="gal gal-strip">
+<a href="#gallery" data-nav="gallery"><img src="assets/506adb74aa79c07ec4f27c49eb20cefc.jpg" alt="Théo launching a blue and white NOVA wing above the lake near Chambéry" loading="lazy"></a>
+<a href="#gallery" data-nav="gallery"><img src="assets/cd393ccc3dc4e49ebadeb51ea29b7020.jpg" alt="Launching from a sand dune above the sea at sunset, Socotra" loading="lazy"></a>
+<a href="#gallery" data-nav="gallery"><img src="assets/4cb4f45f4370ea3ef5f77b2f36f39eec.jpg" alt="Two paragliders over a cliff ridge at golden hour, Socotra" loading="lazy"></a>
 </div>
+<a href="#gallery" data-nav="gallery" style="display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 0 28px; border: 1px solid #34467A; font-weight: 500; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">See the gallery</span><span class="l-fr">Voir la galerie</span></a>
 </div>
 </section>
 
@@ -710,6 +713,23 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 </section>
 
+<section id="gallery" style="padding: 112px 48px 96px; border-bottom: 1px solid #1A2442">
+<div style="max-width: 1100px">
+<h1 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 10vw, 120px); line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 48px"><span class="l-en">Gallery</span><span class="l-fr">Galerie</span></h1>
+<div class="gal">
+<a href="assets/506adb74aa79c07ec4f27c49eb20cefc.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 2"><img src="assets/506adb74aa79c07ec4f27c49eb20cefc.jpg" alt="Théo launching a blue and white NOVA wing above the lake near Chambéry" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
+<a href="assets/cd393ccc3dc4e49ebadeb51ea29b7020.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/cd393ccc3dc4e49ebadeb51ea29b7020.jpg" alt="Launching from a sand dune above the sea at sunset, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
+<a href="assets/88bc19dd095c06f883cc066f4bb9efa6.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/88bc19dd095c06f883cc066f4bb9efa6.jpg" alt="Portrait of Théo in a NOVA and RISE helmet" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
+<a href="assets/27687cf775caf8296a2ecff1d3409393.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/27687cf775caf8296a2ecff1d3409393.jpg" alt="Acro manoeuvre above the lake and mountains" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
+<a href="assets/4cb4f45f4370ea3ef5f77b2f36f39eec.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/4cb4f45f4370ea3ef5f77b2f36f39eec.jpg" alt="Two paragliders over a cliff ridge at golden hour, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
+<a href="assets/72f437a81f8f1a835024017d9363edb0.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/72f437a81f8f1a835024017d9363edb0.jpg" alt="Paraglider over a cliff under a dramatic sky, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
+<a href="assets/c9030684e1a52184510f39c17a57f82d.jpg" target="_blank" rel="noopener" style="grid-column: span 1; grid-row: span 2"><img src="assets/c9030684e1a52184510f39c17a57f82d.jpg" alt="Two paragliders above dunes and turquoise water, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
+<a href="assets/d648c89b59fa5c7369a1f625a6b0c65f.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/d648c89b59fa5c7369a1f625a6b0c65f.jpg" alt="Théo at take-off above the lake" loading="lazy"><span class="gal-cap">© Luka Leroy</span></a>
+<a href="assets/8237a1dd5d192b0d563d89bc398f9345.jpg" target="_blank" rel="noopener" style="grid-column: span 2; grid-row: span 1"><img src="assets/8237a1dd5d192b0d563d89bc398f9345.jpg" alt="Paraglider over a cliff edge at sunset, Socotra" loading="lazy"><span class="gal-cap">© Fabian Gasteiger</span></a>
+</div>
+</div>
+</section>
+
 <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; padding: 32px 48px; font-size: 14px; color: #7F8FB5">
 <span>© 2026 Théo de Blic</span>
 <span><span class="l-en">Acro paragliding · France</span><span class="l-fr">Parapente acrobatique · France</span></span>
@@ -733,28 +753,30 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
   }
   bEn.addEventListener('click', function () { setLang('en', true); });
   bFr.addEventListener('click', function () { setLang('fr', true); });
-  var navC = document.getElementById('nav-coaching');
+  var VIEWS = ['coaching', 'record', 'gallery'];
   function setPage(p) {
-    var c = p === 'coaching';
-    site.classList.toggle('page-coaching', c);
-    if (navC) navC.style.color = c ? accent : 'inherit';
+    VIEWS.forEach(function (v) { site.classList.toggle('page-' + v, p === v); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-navlink]'), function (l) { l.style.color = l.getAttribute('data-navlink') === p ? accent : 'inherit'; });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var coaching = a.getAttribute('data-nav') === 'coaching';
-      var h = coaching ? '#coaching' : (a.getAttribute('href') || '#top');
-      setPage(coaching ? 'coaching' : 'main');
+      var v = a.getAttribute('data-nav');
+      var view = VIEWS.indexOf(v) >= 0;
+      var h = view ? '#' + v : (a.getAttribute('href') || '#top');
+      setPage(view ? v : (v === 'coaching-at' ? 'coaching' : 'main'));
       try { history.replaceState(null, '', h); } catch (x) {}
       setTimeout(function () {
         try {
-          if (coaching) window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (view) window.scrollTo({ top: 0, behavior: 'smooth' });
           else { var el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
         } catch (x) {}
-      }, coaching ? 30 : 60);
+      }, view ? 30 : 60);
     });
   });
-  if (location.hash === '#coaching') setPage('coaching');
+  var h0 = location.hash;
+  if (h0 === '#learn-rise' || h0 === '#private-coaching') setPage('coaching');
+  else if (VIEWS.indexOf(h0.slice(1)) >= 0) setPage(h0.slice(1));
   try {
     var hdr = document.querySelector('header'), ly = window.scrollY || 0, tk = false;
     var upd = function () {
