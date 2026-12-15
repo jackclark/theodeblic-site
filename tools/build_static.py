@@ -65,45 +65,27 @@ poster = [files[i] for i in ids if files[i].endswith('.jpg')]
 desc = 'Théo de Blic, professional acro paragliding pilot. Nine-time Acro World Tour champion and two-time Acro World Champion. Achievements, sponsorship and contact.'
 js = r'''
 (function () {
+  // Each view (Results, Coaching, Gallery) and each language is now its own page (built by build_pages.py).
   var site = document.getElementById('site');
-  var accent = getComputedStyle(site).getPropertyValue('--accent').trim() || '#5AA2FF';
-  var bEn = document.getElementById('btn-en'), bFr = document.getElementById('btn-fr');
-  function setLang(l, save) {
-    var fr = l === 'fr';
-    site.classList.remove('lang-fr', 'lang-en'); site.classList.add(fr ? 'lang-fr' : 'lang-en');
-    document.documentElement.lang = fr ? 'fr' : 'en';
-    bEn.setAttribute('aria-pressed', String(!fr)); bFr.setAttribute('aria-pressed', String(fr));
-    bEn.style.color = fr ? '#9FB0D6' : '#EAF0FF'; bFr.style.color = fr ? '#EAF0FF' : '#9FB0D6';
-    bEn.style.borderBottomColor = fr ? 'transparent' : accent; bFr.style.borderBottomColor = fr ? accent : 'transparent';
-    Array.prototype.forEach.call(document.querySelectorAll('option[data-en]'), function (o) { o.textContent = o.getAttribute(fr ? 'data-fr' : 'data-en'); });
-    if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+  var L = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+  var U = { en: { home: '/', record: '/results/', coaching: '/coaching/', gallery: '/gallery/' },
+            fr: { home: '/fr/', record: '/fr/resultats/', coaching: '/fr/coaching/', gallery: '/fr/galerie/' } };
+  var path = location.pathname.replace(/index\.html$/, '');
+  var h0 = location.hash.slice(1);
+  // Links shared before 15 Dec 2026 pointed at #record, #coaching, #gallery on the home page.
+  if (path === U[L].home) {
+    if (h0 === 'record' || h0 === 'coaching' || h0 === 'gallery') { location.replace(U[L][h0]); return; }
+    if (h0 === 'learn-rise' || h0 === 'private-coaching') { location.replace(U[L].coaching + '#' + h0); return; }
   }
-  bEn.addEventListener('click', function () { setLang('en', true); });
-  bFr.addEventListener('click', function () { setLang('fr', true); });
-  var VIEWS = ['coaching', 'record', 'gallery'];
-  function setPage(p) {
-    VIEWS.forEach(function (v) { site.classList.toggle('page-' + v, p === v); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-navlink]'), function (l) { l.style.color = l.getAttribute('data-navlink') === p ? accent : 'inherit'; });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var v = a.getAttribute('data-nav');
-      var view = VIEWS.indexOf(v) >= 0;
-      var h = view ? '#' + v : (a.getAttribute('href') || '#top');
-      setPage(view ? v : (v === 'coaching-at' ? 'coaching' : 'main'));
-      try { history.replaceState(null, '', h); } catch (x) {}
-      setTimeout(function () {
-        try {
-          if (view) window.scrollTo({ top: 0, behavior: 'smooth' });
-          else { var el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
-        } catch (x) {}
-      }, view ? 30 : 60);
-    });
+  // Language: remember the visitor's choice. A French browser on its first visit to the English
+  // home page goes to /fr/ (search engines are not redirected: they don't send a French language).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-link]'), function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('lang', a.getAttribute('data-lang-link')); } catch (e) {} });
   });
-  var h0 = location.hash;
-  if (h0 === '#learn-rise' || h0 === '#private-coaching') setPage('coaching');
-  else if (VIEWS.indexOf(h0.slice(1)) >= 0) setPage(h0.slice(1));
+  if (path === '/' && !h0) {
+    var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'fr' || (!saved && /^fr/i.test(navigator.language || ''))) { location.replace('/fr/'); return; }
+  }
   try {
     var hdr = document.querySelector('header'), ly = window.scrollY || 0, tk = false;
     var upd = function () {
@@ -120,10 +102,6 @@ js = r'''
     document.addEventListener('focusin', function (e) { try { if (hdr.contains(e.target) && e.target.matches(':focus-visible')) hdr.classList.remove('hdr-hide'); } catch (x) {} });
   } catch (e) {}
   try { var T0 = Date.now(); var M = { en: { sending: 'Sending…', ok: 'Thank you, your message has been sent. Théo will get back to you soon.', err: 'Sorry, that did not send. Please try again in a moment.', prev: 'This is a preview: messages are only sent from the live website.' }, fr: { sending: 'Envoi en cours…', ok: 'Merci, votre message a bien été envoyé. Théo vous répondra bientôt.', err: "Désolé, l'envoi a échoué. Veuillez réessayer dans un instant.", prev: "Ceci est un aperçu : les messages ne sont envoyés que depuis le site en ligne." } }; document.addEventListener('submit', (e) => { var f = e.target; if (!f || !f.hasAttribute || !f.hasAttribute('data-form')) return; e.preventDefault(); var fr = !!document.querySelector('.lang-fr'); var m = M[fr ? 'fr' : 'en']; var st = f.querySelector('.form-status'); var say = (t, bad) => { if (st) { st.textContent = t; st.style.color = bad ? '#FF9B9B' : '#C4D0EE'; } }; if (!/theodeblic\.fr$/.test(location.hostname)) { say(m.prev); return; } var btn = f.querySelector('button[type=submit]'); var fd = new FormData(f); fd.append('form', f.getAttribute('data-form')); fd.append('lang', fr ? 'fr' : 'en'); fd.append('t', String(Date.now() - T0)); if (btn) btn.disabled = true; say(m.sending); fetch('/send.php', { method: 'POST', body: fd }).then((r) => r.json()).then((j) => { if (j && j.ok) { say(m.ok); f.reset(); } else { say(m.err, true); } }).catch(() => say(m.err, true)).then(() => { if (btn) btn.disabled = false; }); }, true); } catch (e) {}
-  var start = null;
-  try { start = localStorage.getItem('lang'); } catch (e) {}
-  if (!start) start = ((navigator.language || '').toLowerCase().indexOf('fr') === 0) ? 'fr' : 'en';
-  if (start === 'fr') setLang('fr', false);
   try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
@@ -187,7 +165,7 @@ html = '''<!doctype html>
 <meta property="profile:last_name" content="de Blic">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">%s</script>
-<style>%s html{background:#0A1022}body{margin:0}a{color:inherit;text-decoration:none}</style>
+<style>%s html{background:#0A1022;scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}body{margin:0}a{color:inherit;text-decoration:none}</style>
 %s
 </head>
 <body>

@@ -1,7 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://theodeblic.fr/</loc>
     <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/results/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/results/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/resultats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/results/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/coaching/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/coaching/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/coaching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/coaching/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/gallery/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/gallery/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/fr/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/fr/resultats/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/results/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/resultats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/results/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/fr/coaching/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/coaching/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/coaching/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/coaching/"/>
+  </url>
+  <url>
+    <loc>https://theodeblic.fr/fr/galerie/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theodeblic.fr/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theodeblic.fr/fr/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theodeblic.fr/gallery/"/>
   </url>
 </urlset>

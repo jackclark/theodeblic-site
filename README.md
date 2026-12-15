@@ -12,8 +12,9 @@ The page is exported from the Claude design (Main.dc.html), so edit it there and
 The page is edited in Claude (a Design artifact, `Main.dc.html`). To turn it into these files:
 
 1. Save the artifact's `project/Main.dc.html` locally.
-2. `python3 -I tools/build_static.py Main.dc.html assets /tmp/out fonts`
-3. Copy `/tmp/out/index.html` over `index.html`, and any new files from `/tmp/out/assets/` into `assets/`.
-4. Commit and push, then use Update from Remote and Deploy HEAD Commit in cPanel Git Version Control.
+2. `python3 -I tools/build_static.py Main.dc.html assets /tmp/out fonts` (builds one combined page)
+3. `python3 -I tools/build_pages.py /tmp/out` (splits it into the real pages: `/`, `/results/`, `/coaching/`, `/gallery/` and the French `/fr/`, `/fr/resultats/`, `/fr/coaching/`, `/fr/galerie/`, and writes `sitemap.xml`)
+4. Copy `/tmp/out/index.html`, `results/`, `coaching/`, `gallery/`, `fr/` and `sitemap.xml` into the repo, and any new files from `/tmp/out/assets/` into `assets/`.
+5. Commit and push, then use Update from Remote and Deploy HEAD Commit in cPanel Git Version Control.
 
 `send.php` and `.cpanel.yml` are edited here directly. The contact address is not in this repo: it lives in a private file on the server (`~/.theodeblic-mail.php`).

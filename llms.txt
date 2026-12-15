@@ -2,7 +2,7 @@
 
 > Théo de Blic is a French professional acro paragliding pilot: nine-time Acro World Tour champion and two-time Acro World Champion, the most decorated pilot in Acro World Tour history. Professional since 2010, he also develops wings with NOVA (the GLITCH), makes films, teaches, and co-founded Rise Paragliding.
 
-This is his official website, in English and French on one page: https://theodeblic.fr/
+This is his official website: https://theodeblic.fr/ (English) and https://theodeblic.fr/fr/ (French).
 
 ## Key facts
 
@@ -16,8 +16,9 @@ This is his official website, in English and French on one page: https://theodeb
 
 ## Sections
 
-- [Results](https://theodeblic.fr/#record): every title and podium, year by year, 2006 to today
-- [Coaching](https://theodeblic.fr/#coaching): Rise Paragliding courses and private coaching with Théo
+- [Results](https://theodeblic.fr/results/): every title and podium, year by year, 2006 to today
+- [Coaching](https://theodeblic.fr/coaching/): Rise Paragliding courses and private coaching with Théo
+- [Gallery](https://theodeblic.fr/gallery/): photos by Luka Leroy and Fabian Gasteiger
 - [Sponsorship](https://theodeblic.fr/#partners): partners and ways for brands to work with him
 - [Contact](https://theodeblic.fr/#contact): enquiry form (no public email address)
 
