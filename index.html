@@ -198,7 +198,10 @@ section:not(#top):nth-of-type(even)::before{background-position:520px 30%,90px 7
 header{position:sticky;top:0;z-index:50;background:rgba(10,16,34,0.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:12px !important;padding-bottom:12px !important}
 @media (max-width:760px){header{transition:transform .28s ease}header.hdr-hide{transform:translateY(-100%)}}
 @media (prefers-reduced-motion: reduce){header{transition:none}}
-section,#learn-rise,#private-coaching{scroll-margin-top:84px}
+section{scroll-margin-top:84px}
+#learn-rise,#private-coaching{scroll-margin-top:96px}
+@media (max-width:760px){#learn-rise,#private-coaching{scroll-margin-top:150px}}
+#coaching #learn-rise,#coaching #private-coaching{animation:none}
 .tl-glider{position:absolute;left:-14px;top:0;width:44px;height:44px;margin-top:-36px;transform-origin:22px 36px;z-index:3;pointer-events:none;display:none;filter:drop-shadow(0 0 8px rgba(90,162,255,0.55))}
 @keyframes tlglide{from{top:0;transform:rotate(0deg)}to{top:100%;transform:rotate(5400deg)}}
 @supports (animation-timeline: view()){
@@ -680,7 +683,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 <h1 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 10vw, 120px); line-height: 0.95; letter-spacing: -0.03em">Coaching</h1>
 <p style="margin: 0 0 24px; max-width: 640px; font-size: 20px; color: #C4D0EE"><span class="l-en">Two ways to progress with Théo: join a Rise course, or book him for private coaching.</span><span class="l-fr">Deux façons de progresser avec Théo : rejoindre un stage Rise, ou le réserver pour un coaching privé.</span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 96px"><a href="#learn-rise" class="cjump" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid #34467A; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">Learn with Rise</span><span class="l-fr">Apprendre avec Rise</span></a><a href="#private-coaching" class="cjump" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 2px solid var(--accent); color: var(--accent); background: rgba(90,162,255,0.1); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase"><span class="l-en">Private coaching</span><span class="l-fr">Coaching privé</span></a></div>
-<div id="learn-rise" style="scroll-margin-top: 24px">
+<div id="learn-rise">
 <p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Learn with Rise</span><span class="l-fr">Apprendre avec Rise</span></p>
 <h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">SIV and acro courses with Rise Paragliding</span><span class="l-fr">Stages SIV et acro avec Rise Paragliding</span></h2>
 <p style="margin: 0 0 40px; max-width: 720px; font-size: 18px; color: #C4D0EE"><span class="l-en">Rise is the acro and SIV school Théo co-founded with Jack Pimblett in 2019. Courses take off from Babadağ, nearly 2,000 m above the Ölüdeniz lagoon in Turkey, so you have the height to repeat every manoeuvre again and again over water, coached by radio.</span><span class="l-fr">Rise est l'école d'acro et de SIV que Théo a cofondée avec Jack Pimblett en 2019. Les stages décollent du Babadağ, à près de 2 000 m au-dessus du lagon d'Ölüdeniz, en Turquie : de quoi répéter chaque manœuvre au-dessus de l'eau, guidé à la radio.</span></p>
@@ -700,7 +703,7 @@ section,#learn-rise,#private-coaching{scroll-margin-top:84px}
 </div>
 <div style="height: 56px"></div>
 </div>
-<div id="private-coaching" style="scroll-margin-top: 24px">
+<div id="private-coaching">
 <p style="margin: 0 0 16px; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)"><span class="l-en">Private coaching</span><span class="l-fr">Coaching privé</span></p>
 <h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em"><span class="l-en">Fly one-on-one with Théo</span><span class="l-fr">Volez en tête-à-tête avec Théo</span></h2>
 <p style="margin: 0 0 40px; max-width: 720px; font-size: 18px; color: #C4D0EE"><span class="l-en">Want to be coached by Théo himself? Book private coaching, one-on-one or in a small group. You choose how many days. Depending on the time of year and both your schedules, you and Théo pick the right spot, and spend that time focused only on you and your progression.</span><span class="l-fr">Envie d'être coaché par Théo lui-même ? Réservez un coaching privé, en tête-à-tête ou en petit groupe. Vous choisissez le nombre de jours. Selon la saison et vos agendas, vous choisissez ensemble le bon spot, et ce temps est entièrement consacré à vous et à votre progression.</span></p>
