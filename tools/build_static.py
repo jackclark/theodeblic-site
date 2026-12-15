@@ -134,6 +134,31 @@ js = r'''
   } catch (e) {}
 })();
 '''
+
+# Structured data: tells search engines and AI assistants who the page is about and
+# which other profiles are his (sameAs). Keep the facts in step with the page text.
+import json as _json
+LD = _json.dumps({
+    "@context": "https://schema.org",
+    "@graph": [
+        {"@type": "WebSite", "@id": "https://theodeblic.fr/#website", "url": "https://theodeblic.fr/",
+         "name": "Théo de Blic", "inLanguage": ["en", "fr"], "about": {"@id": "https://theodeblic.fr/#theo"}},
+        {"@type": "ProfilePage", "@id": "https://theodeblic.fr/#page", "url": "https://theodeblic.fr/",
+         "name": "Théo de Blic — Acro paragliding pilot", "isPartOf": {"@id": "https://theodeblic.fr/#website"},
+         "mainEntity": {"@id": "https://theodeblic.fr/#theo"}},
+        {"@type": "Person", "@id": "https://theodeblic.fr/#theo", "name": "Théo de Blic",
+         "url": "https://theodeblic.fr/", "image": "https://theodeblic.fr/og-image.jpg",
+         "description": desc, "jobTitle": "Professional acro paragliding pilot",
+         "nationality": {"@type": "Country", "name": "France"},
+         "knowsAbout": ["Acro paragliding", "Paragliding", "SIV training"],
+         "award": ["Acro World Tour champion (nine times)", "Acro World Champion (twice)"],
+         "affiliation": {"@type": "Organization", "name": "Rise Paragliding", "url": "https://riseparagliding.com"},
+         "sponsor": {"@type": "Organization", "name": "NOVA Paragliders", "url": "https://www.nova.eu"},
+         "sameAs": ["https://www.instagram.com/theo_deblic/",
+                    "https://www.youtube.com/channel/UCQws_ztx35_bVW0bnO6KzIQ",
+                    "https://www.redbullxalps.com/athlete/theo-de-blic-2021"]},
+    ]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
 html = '''<!doctype html>
 <html lang="en">
 <head>
@@ -141,11 +166,28 @@ html = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Théo de Blic — Acro paragliding pilot</title>
 <meta name="description" content="%s">
-<meta name="theme-color" content="#070707">
-<meta property="og:type" content="website">
+<link rel="canonical" href="https://theodeblic.fr/">
+<meta name="theme-color" content="#0A1022">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Théo de Blic">
+<meta property="og:url" content="https://theodeblic.fr/">
 <meta property="og:title" content="Théo de Blic — Acro paragliding pilot">
 <meta property="og:description" content="%s">
-<style>%s html{background:#070707}body{margin:0}a{color:inherit;text-decoration:none}</style>
+<meta property="og:image" content="https://theodeblic.fr/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Théo de Blic flying a blue and white NOVA paraglider above the lake near Chambéry">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="profile:first_name" content="Théo">
+<meta property="profile:last_name" content="de Blic">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">%s</script>
+<style>%s html{background:#0A1022}body{margin:0}a{color:inherit;text-decoration:none}</style>
 %s
 </head>
 <body>
@@ -153,6 +195,6 @@ html = '''<!doctype html>
 <script>%s</script>
 </body>
 </html>
-''' % (desc, desc, FONTCSS, helmet.strip(), body.strip(), js)
+''' % (desc, desc, LD, FONTCSS, helmet.strip(), body.strip(), js)
 open(OUT + '/index.html', 'w', encoding='utf8').write(html)
 print('assets', len(ids), 'bytes html', len(html))
