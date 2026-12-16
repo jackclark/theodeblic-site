@@ -15,8 +15,8 @@ ACCENT = '#5AA2FF'
 src = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 
 URL = {
-    'en': {'home': '/', 'record': '/results/', 'coaching': '/coaching/', 'gallery': '/gallery/'},
-    'fr': {'home': '/fr/', 'record': '/fr/resultats/', 'coaching': '/fr/coaching/', 'gallery': '/fr/galerie/'},
+    'en': {'home': '/', 'record': '/results/', 'coaching': '/coaching/', 'gallery': '/gallery/', 'legal': '/legal-notice/'},
+    'fr': {'home': '/fr/', 'record': '/fr/resultats/', 'coaching': '/fr/coaching/', 'gallery': '/fr/galerie/', 'legal': '/fr/mentions-legales/'},
 }
 VIEWS = ('record', 'coaching', 'gallery')
 # Titles and descriptions for search results and link previews. The French ones should be checked by a French speaker.
@@ -38,6 +38,15 @@ META = {
     ('fr', 'gallery'): ('Galerie — Théo de Blic, pilote de parapente acrobatique',
         'Photos du pilote de parapente acrobatique Théo de Blic par Luka Leroy et Fabian Gasteiger, de Chambéry à Socotra.'),
 }
+META[('en', 'legal')] = ('Legal notice — Théo de Blic', 'Legal notice and privacy information for theodeblic.fr: publisher, host, and how the site uses personal data.')
+META[('fr', 'legal')] = ('Mentions légales — Théo de Blic', 'Mentions légales et confidentialité de theodeblic.fr : éditeur, hébergeur et utilisation des données personnelles.')
+# The legal pages are not part of the design: their text is in tools/legal.en.html and tools/legal.fr.html.
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEGAL_CSS = ('<style>#legal{padding:120px max(5vw,20px) 96px !important;overflow:visible}#legal::before{display:none}'
+             '#legal h2{font-size:20px !important;margin:36px 0 8px;color:#EAF0FF;font-family:"Space Grotesk",sans-serif}'
+             '#legal p{margin:0 0 14px}#legal a{color:#5AA2FF;text-decoration:underline}'
+             '#legal mark{background:#F2B84B;color:#0A1022;padding:0 4px;border-radius:3px}</style>')
+
 LOCALE = {'en': 'en_GB', 'fr': 'fr_FR'}
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
@@ -84,7 +93,7 @@ assert {k[1] for k in kids} >= {'top', 'record', 'coaching', 'gallery', 'contact
 def href_for(lang, view, target):
     """Where an in-page link to #target should point from page (lang, view)."""
     u = URL[lang]
-    if target in VIEWS: return u[target]
+    if target in VIEWS or target == 'legal': return u[target]
     if target in ('learn-rise', 'private-coaching'):
         return '#' + target if view == 'coaching' else u['coaching'] + '#' + target
     if target == 'top': return '#top' if view == 'home' else u['home']
@@ -95,15 +104,18 @@ def page_body(lang, view):
     other = 'fr' if lang == 'en' else 'en'
     b = body
     # 1. keep only this page's sections inside <main>
-    keep = [k for k in kids if (k[1] not in VIEWS) == (view == 'home') and (view == 'home' or k[1] == view)]
-    inner = '\n'.join(b[k[2]:k[3]] for k in keep)
+    if view == 'legal':
+        inner = LEGAL_CSS + open(os.path.join(HERE, 'legal.%s.html' % lang), encoding='utf8').read()
+    else:
+        keep = [k for k in kids if (k[1] not in VIEWS) == (view == 'home') and (view == 'home' or k[1] == view)]
+        inner = '\n'.join(b[k[2]:k[3]] for k in keep)
     b = b[:m0] + '\n' + inner + '\n' + b[m1:]
     # 2. only this language
     b = re.sub(r'<span class="l-%s(?: vh)?">.*?</span>' % other, '', b, flags=re.S)
     b = re.sub(r'<option data-en="([^"]*)" data-fr="([^"]*)">[^<]*</option>',
                lambda m: '<option>%s</option>' % (m.group(1) if lang == 'en' else m.group(2)), b)
     b = b.replace('<div id="site" class="lang-en"',
-                  '<div id="site" class="lang-%s%s"' % (lang, '' if view == 'home' else ' page-' + view), 1)
+                  '<div id="site" class="lang-%s%s"' % (lang, '' if view in ('home', 'legal') else ' page-' + view), 1)
     # 3. links: every in-page link goes to the right page; the menu marks the current page
     def fix(m):
         tag = m.group(0)
@@ -184,7 +196,7 @@ def page_head(lang, view):
 
 written = []
 for lang in ('en', 'fr'):
-    for view in ('home',) + VIEWS:
+    for view in ('home',) + VIEWS + ('legal',):
         html = page_head(lang, view) + page_body(lang, view)
         # files are now served from several folders: make asset and font paths absolute
         html = re.sub(r'(["(])(assets|fonts)/', r'\1/\2/', html)
@@ -208,4 +220,6 @@ for lang in ('en', 'fr'):
         sm.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n  </url>' % (SITE + URL['en'][view]))
 sm.append('</urlset>\n')
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf8').write('\n'.join(sm))
-for u, n in written: print('%-16s %7d bytes' % (u, n))
+for u, n in written: print('%-22s %7d bytes' % (u, n))
+todo = [l for l in ('en', 'fr') if re.search(r'TO FILL|À COMPLÉTER', open(os.path.join(HERE, 'legal.%s.html' % l), encoding='utf8').read())]
+if todo: print('WARNING: the legal notice still has blanks to fill (%s). Do not deploy it to the live site.' % ', '.join(todo))
