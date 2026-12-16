@@ -32,3 +32,9 @@ AddType application/manifest+json .webmanifest
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Addresses people try by hand (seen in the logs on 16 Dec 2026)
+RewriteRule ^contact/?$ /#contact [R=301,L,NE]
+RewriteRule ^fr/contact/?$ /fr/#contact [R=301,L,NE]
+RewriteRule ^mentions-legales/?$ /fr/mentions-legales/ [R=301,L]
+RewriteRule ^(legal|privacy)/?$ /legal-notice/ [R=301,L]
